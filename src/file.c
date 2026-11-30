@@ -45,7 +45,7 @@ BOOL SetActiveFile(LPWSTR filePath)
         if(windowTitle)
         {
             // Generate a window title that contains the file name and app name
-            if(SUCCEEDED(StringCchPrintf(windowTitle, CB_WINDOW_TITLE, L"%s - %s", fileName, APP_TITLE_W)))
+            if(SUCCEEDED(StringCchPrintf(windowTitle, CB_WINDOW_TITLE / sizeof(WCHAR), L"%s - %s", fileName, APP_TITLE_W)))
             {
                 // Set the window title
                 if(SetWindowText(g_hwndMain, windowTitle))
