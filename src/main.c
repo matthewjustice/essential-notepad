@@ -141,6 +141,12 @@ BOOL InitWindow(int nCmdShow)
         return FALSE;
     }
 
+    // Load the command-line file after g_hwndMain has been assigned.
+    if(g_cmdLineFile)
+    {
+        SetEditTextFromFile(g_cmdLineFile);
+    }
+
     // make the window visible
     ShowWindow(g_hwndMain, nCmdShow);
 
@@ -181,11 +187,6 @@ LRESULT MainWndOnCreate(HWND hwnd)
     {
         // -1 indicates WM_CREATE failure
         return -1;
-    }
-
-    if(g_cmdLineFile)
-    {
-        SetEditTextFromFile(g_cmdLineFile);
     }
 
     return 0;
@@ -296,7 +297,7 @@ void UpdateTitleDirtyIndicator(void)
             if(g_dirtyText)
             {
                 // Format the new window title as the old one with a leading indicator.
-                if(SUCCEEDED(StringCchPrintf(newWindowTitle, CB_WINDOW_TITLE, L"* %s", oldWindowTitle)))
+                if(SUCCEEDED(StringCchPrintf(newWindowTitle, CB_WINDOW_TITLE / sizeof(WCHAR), L"* %s", oldWindowTitle)))
                 {
                     // Set the window title.
                     SetWindowText(g_hwndMain, newWindowTitle);
